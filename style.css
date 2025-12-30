@@ -1,0 +1,358 @@
+/* RESET & GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Neue', 'Segoe UI', sans-serif; /* chubby/bubbly style */
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #3b2f2f;
+  text-align: center;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: #f4e7d0;
+}
+
+/* BACKGROUND IMAGE */
+#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('images/background.jpg') center/cover no-repeat fixed;
+  z-index: 0;
+  transition: filter 0.6s ease;
+}
+
+#bg.blur-bg {
+  filter: blur(3px);
+}
+
+/* SPARKLE EFFECT */
+.sparkle-container {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:2;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 4px white);
+  animation: sparkleMove linear infinite;
+}
+
+@keyframes sparkleMove {
+  0% {transform: translateY(0) scale(1);}
+  50% {transform: translateY(-10px) scale(1.2);}
+  100% {transform: translateY(0) scale(1);}
+}
+
+/* ENVELOPE */
+.envelope-container {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  z-index: 5;
+  perspective: 1000px; /* perspective for 3D lift effect */
+}
+
+.envelope {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  background: #d9b382;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-10px) scale(1.02); /* small lift + slight zoom */
+  box-shadow: 0 0 25px rgba(255,240,200,0.8); /* glowing effect */
+}
+
+
+/* ENVELOPE FLAP */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 125px solid transparent;
+  border-right: 125px solid transparent;
+  border-top: 75px solid #c79a61;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  transform-origin: top center;
+  transition: transform 0.8s ease-in-out;
+}
+
+/* LETTER PREVIEW INSIDE ENVELOPE */
+.letter-preview {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* LETTER */
+#letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+
+  padding: 24px 18px;
+
+  background-color: #f2e0c8; /* warm coffee paper */
+  color: #3b2f2f;
+
+  border-radius: 20px;
+
+  box-sizing: border-box;
+
+  /* ✨ HAND-SEWN STITCHES */
+  border-left: 2.5px dashed rgba(121, 85, 61, 0.55);
+  border-right: 2.5px dashed rgba(121, 85, 61, 0.55);
+
+  /* soften stitch look */
+  filter: drop-shadow(0 0 0.4px rgba(121,85,61,0.4));
+
+  /* notebook paper lines */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.045) 0px,
+    rgba(0,0,0,0.045) 1px,
+    transparent 1px,
+    transparent 30px
+  );
+
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+
+  overflow-y: auto;
+  z-index: 10;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* SHOW STATE */
+#letter.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation: bouncePop 0.8s forwards;
+}
+
+
+/* SHOW STATE */
+#letter.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation: bouncePop 0.8s forwards;
+}
+
+
+/* SHOW LETTER WITH BOUNCE */
+#letter.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation: bouncePop 0.8s forwards;
+}
+
+@keyframes bouncePop {
+  0% { transform: translate(-50%, -50%) scale(0.5); }
+  60% { transform: translate(-50%, -50%) scale(1.05); }
+  80% { transform: translate(-50%, -50%) scale(0.95); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* CLOSE ANIMATION */
+@keyframes bounceClose {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  20% { transform: translate(-50%, -50%) scale(1.05); }
+  80% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+}
+
+/* LETTER STEPS */
+.letter .step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  animation: fadeIn 0.8s ease;
+}
+
+.letter .step.active {
+  display: flex;
+}
+
+.letter img {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.letter img:hover {
+  box-shadow: 0 0 25px rgba(255,240,200,0.6);
+  transform: scale(1.03);
+}
+
+/* BUTTONS */
+.nextBtn, #closeLetterBtn {
+  padding: 10px 25px;
+  background-color: #c79a61;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.nextBtn:hover, #closeLetterBtn:hover {
+  background-color: #b8854e;
+  transform: scale(1.05);
+}
+
+/* FROM SIGNATURE */
+.from {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* FADE IN ANIMATION */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* TOAST CONTAINER */
+#toastContainer {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(245,230,210,0.95);
+  padding: 20px 25px;
+  border-radius: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 10px 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+/* =========================
+   MOBILE VISUAL POLISH
+   ========================= */
+@media (max-width: 768px) {
+
+  body {
+    justify-content: flex-start;
+  }
+
+  /* ENVELOPE CENTERING */
+  .envelope-container {
+    height: 100vh;
+    padding: 20px;
+  }
+
+  .envelope {
+    width: 220px;
+    height: 135px;
+  }
+
+  .envelope:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 0 18px rgba(255,240,200,0.6);
+  }
+
+  .letter-preview p {
+    font-size: 0.95rem;
+  }
+
+  .letter-preview small {
+    font-size: 0.75rem;
+  }
+
+  /* LETTER CARD */
+  #letter {
+    width: 92%;
+    max-width: 95%;
+    max-height: 82vh;
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  /* TEXT READABILITY */
+  .letter h1 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .letter p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* IMAGES */
+  .letter img {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+
+  /* BUTTONS (THUMB FRIENDLY) */
+  .nextBtn,
+  #closeLetterBtn {
+    width: 100%;
+    max-width: 260px;
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  /* TOAST TEXT */
+  .toast {
+    font-size: 1.1rem;
+    padding: 16px 18px;
+    text-align: center;
+  }
+}
